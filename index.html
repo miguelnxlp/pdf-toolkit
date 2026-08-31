@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Suite &#8212; herramientas PDF en tu navegador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="nav">
+  <div class="navbar">
+    <div class="brand"><span class="mk">Pd</span><span>PDF Suite</span></div>
+    <div class="navright">
+      <span class="tagline">Todo se procesa en tu navegador &#8212; nada se sube a un servidor</span>
+      <span class="vdiv"></span>
+      <span class="client" aria-label="Arturo Calle, Direcci&#243;n Jur&#237;dica"><span class="client-name">Arturo Calle</span><span class="client-sub">Direcci&#243;n Jur&#237;dica</span></span>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="wrap"><div class="hero-in">
+    <p class="eyebrow">/herramientas &#8212; PDF Suite</p>
+    <h1>
+      <span class="a">Doce herramientas de PDF.</span>
+      <span class="b">Cero subidas a un servidor.</span>
+    </h1>
+    <p class="sub">Une, organiza, divide, comprime, convierte, firma y compara tus PDF directamente en el navegador. Tus archivos nunca salen de tu computador.</p>
+    <span class="privacy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Procesamiento 100% local, en tu navegador</span>
+  </div></div>
+</header>
+
+<section class="tools" id="tools">
+  <div class="wrap">
+    <div class="tgrid" id="toolGrid">
+
+      <button class="tcard" data-cat="org" data-tool="merge">
+        <span class="code">01</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="11" height="14" rx="1.5"/><rect x="10" y="7" width="11" height="14" rx="1.5" fill="var(--bg)"/></svg></span>
+        <h3>Unir PDF</h3>
+        <p>Combina varios archivos en uno solo, en el orden que definas.</p>
+      </button>
+
+      <button class="tcard" data-cat="org" data-tool="organize">
+        <span class="code">02</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.2"/><rect x="14" y="3" width="7" height="5" rx="1.2"/><rect x="14" y="12" width="7" height="9" rx="1.2"/><rect x="3" y="16" width="7" height="5" rx="1.2"/></svg></span>
+        <h3>Organizar p&#225;ginas</h3>
+        <p>Reordena, rota o elimina p&#225;ginas de un PDF de forma visual.</p>
+      </button>
+
+      <button class="tcard" data-cat="org" data-tool="split">
+        <span class="code">03</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="8" height="16" rx="1.2"/><rect x="13" y="4" width="8" height="16" rx="1.2"/><path d="M12 8v8" stroke-dasharray="2 2"/></svg></span>
+        <h3>Dividir PDF</h3>
+        <p>Extrae un rango de p&#225;ginas o separa cada p&#225;gina en un archivo.</p>
+      </button>
+
+      <button class="tcard" data-cat="opt" data-tool="compress">
+        <span class="code">04</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h5v5"/><path d="M20 10h-5V5"/><path d="m4 20 6-6"/><path d="m20 4-6 6"/></svg></span>
+        <h3>Comprimir PDF</h3>
+        <p>Reduce el peso del archivo eligiendo el nivel de calidad.</p>
+      </button>
+
+      <button class="tcard" data-cat="cnv" data-tool="img2pdf">
+        <span class="code">05</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5-11 9"/></svg></span>
+        <h3>Im&#225;genes a PDF</h3>
+        <p>Convierte JPG o PNG en un PDF, en el orden que definas.</p>
+      </button>
+
+      <button class="tcard" data-cat="cnv" data-tool="pdf2img">
+        <span class="code">06</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="12" height="15" rx="1.2"/><path d="M9 21h9a1.5 1.5 0 0 0 1.5-1.5V8"/><path d="M16 3v5h5"/></svg></span>
+        <h3>PDF a im&#225;genes</h3>
+        <p>Exporta cada p&#225;gina como JPG o PNG.</p>
+      </button>
+
+      <button class="tcard" data-cat="edt" data-tool="watermark">
+        <span class="code">07</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12l8 6M8 18l4-3" opacity=".55"/></svg></span>
+        <h3>Marca de agua</h3>
+        <p>A&#241;ade texto superpuesto en todas las p&#225;ginas.</p>
+      </button>
+
+      <button class="tcard" data-cat="edt" data-tool="pagenum">
+        <span class="code">08</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1.5"/><text x="12" y="18" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">1</text></svg></span>
+        <h3>Numerar p&#225;ginas</h3>
+        <p>A&#241;ade numeraci&#243;n en la posici&#243;n que elijas.</p>
+      </button>
+
+      <button class="tcard" data-cat="org" data-tool="rotate">
+        <span class="code">09</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
+        <h3>Rotar PDF</h3>
+        <p>Rota todas las p&#225;ginas de una vez, en un clic.</p>
+      </button>
+
+      <button class="tcard" data-cat="edt" data-tool="sign">
+        <span class="code">10</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v14H4z" opacity=".35"/><path d="M6 15c2-3 3 3 5 0s3 3 5 0 2-2 3-1"/></svg></span>
+        <h3>Firmar PDF</h3>
+        <p>Dibuja tu firma y col&#243;cala sobre el documento.</p>
+      </button>
+
+      <button class="tcard" data-cat="opt" data-tool="compare">
+        <span class="code">11</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/><path d="M11 8h2M11 12h2M11 16h2" stroke-dasharray="1.5 1.8"/></svg></span>
+        <h3>Comparar PDF</h3>
+        <p>Ve las diferencias entre dos versiones de un documento.</p>
+      </button>
+
+      <button class="tcard" data-cat="cnv" data-tool="unlock">
+        <span class="code">12</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 7.6-1.8"/></svg></span>
+        <h3>Desbloquear PDF</h3>
+        <p>Quita la contrase&#241;a de un PDF si la conoces.</p>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNIR ============ -->
+<section class="workspace" id="ws-merge" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="--tc:var(--org);background:color-mix(in srgb,var(--org) 12%,transparent);color:var(--org)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="11" height="14" rx="1.5"/><rect x="10" y="7" width="11" height="14" rx="1.5" fill="var(--bg)"/></svg></span>
+        <div><h2>Unir PDF</h2><p>Sube varios PDF, ordénalos y descárgalos combinados en uno solo.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="true" data-target="merge">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra tus PDF aquí o haz clic para elegirlos</b>
+      <span>Puedes seleccionar varios archivos a la vez</span>
+      <input type="file" accept="application/pdf" multiple>
+    </div>
+
+    <div class="flist" id="merge-list"></div>
+
+    <div class="namefield">
+      <label for="merge-filename">Nombre del archivo</label>
+      <div class="namefield-in"><input type="text" id="merge-filename" placeholder="unido"><span class="ext">.pdf</span></div>
+    </div>
+
+    <div class="actbar">
+      <button class="btn solid" id="merge-run" disabled>Unir PDF</button>
+      <span class="proglabel" id="merge-count"></span>
+    </div>
+    <div class="progwrap" id="merge-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+    <div class="result" id="merge-result" hidden></div>
+  </div>
+</section>
+
+<!-- ============ ORGANIZAR ============ -->
+<section class="workspace" id="ws-organize" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--org) 12%,transparent);color:var(--org)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.2"/><rect x="14" y="3" width="7" height="5" rx="1.2"/><rect x="14" y="12" width="7" height="9" rx="1.2"/><rect x="3" y="16" width="7" height="5" rx="1.2"/></svg></span>
+        <div><h2>Organizar páginas</h2><p>Arrastra para reordenar, rota o elimina páginas sueltas.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="organize">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un PDF aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept="application/pdf">
+    </div>
+
+    <div class="pgrid" id="organize-grid"></div>
+
+    <div class="namefield">
+      <label for="organize-filename">Nombre del archivo</label>
+      <div class="namefield-in"><input type="text" id="organize-filename" placeholder="organizado"><span class="ext">.pdf</span></div>
+    </div>
+
+    <div class="actbar">
+      <button class="btn solid" id="organize-run" disabled>Guardar PDF</button>
+      <button class="btn" id="organize-reset" hidden>Empezar de nuevo</button>
+      <span class="proglabel" id="organize-count"></span>
+    </div>
+    <div class="progwrap" id="organize-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+    <div class="result" id="organize-result" hidden></div>
+  </div>
+</section>
+
+<!-- ============ DIVIDIR ============ -->
+<section class="workspace" id="ws-split" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--org) 12%,transparent);color:var(--org)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="8" height="16" rx="1.2"/><rect x="13" y="4" width="8" height="16" rx="1.2"/><path d="M12 8v8" stroke-dasharray="2 2"/></svg></span>
+        <div><h2>Dividir PDF</h2><p>Extrae un rango de páginas o separa cada página en un archivo.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="split">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un PDF aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept="application/pdf">
+    </div>
+
+    <div id="split-body" hidden>
+      <p class="proglabel" id="split-info" style="margin:16px 0 10px"></p>
+      <div class="seg" id="split-mode">
+        <button aria-pressed="true" data-mode="range">Extraer rango</button>
+        <button aria-pressed="false" data-mode="each">Cada página por separado</button>
+      </div>
+
+      <div class="field" id="split-range-field" style="margin-top:14px;max-width:360px">
+        <label>Páginas a extraer</label>
+        <input type="text" id="split-range" placeholder="Ej: 1-3, 5, 8-10">
+        <p class="hint">Escribe el rango o haz clic sobre las páginas para seleccionarlas.</p>
+      </div>
+
+      <div class="pgrid" id="split-grid"></div>
+
+      <div class="namefield">
+        <label for="split-filename">Nombre del archivo</label>
+        <div class="namefield-in"><input type="text" id="split-filename" placeholder="extraido"><span class="ext" id="split-ext">.pdf</span></div>
+      </div>
+
+      <div class="actbar">
+        <button class="btn solid" id="split-run">Dividir PDF</button>
+      </div>
+      <div class="progwrap" id="split-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+      <div class="result" id="split-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPRIMIR ============ -->
+<section class="workspace" id="ws-compress" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--opt) 12%,transparent);color:var(--opt)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h5v5"/><path d="M20 10h-5V5"/><path d="m4 20 6-6"/><path d="m20 4-6 6"/></svg></span>
+        <div><h2>Comprimir PDF</h2><p>Redibuja cada página a la calidad elegida para reducir el tamaño del archivo.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="compress">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un PDF aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept="application/pdf">
+    </div>
+
+    <div id="compress-body" hidden>
+      <p class="proglabel" id="compress-info" style="margin:16px 0 10px"></p>
+      <div class="seg" id="compress-level">
+        <button data-lvl="low" aria-pressed="false">Máxima compresión</button>
+        <button data-lvl="mid" aria-pressed="true">Equilibrado</button>
+        <button data-lvl="high" aria-pressed="false">Mejor calidad</button>
+      </div>
+      <p class="hint" style="margin-top:8px">Las páginas se redibujan como imagen: ideal para PDF escaneados o con muchas fotos. El texto deja de ser seleccionable en el resultado.</p>
+
+      <div class="namefield">
+        <label for="compress-filename">Nombre del archivo</label>
+        <div class="namefield-in"><input type="text" id="compress-filename" placeholder="comprimido"><span class="ext">.pdf</span></div>
+      </div>
+
+      <div class="actbar">
+        <button class="btn solid" id="compress-run">Comprimir PDF</button>
+      </div>
+      <div class="progwrap" id="compress-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+      <div class="result" id="compress-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMAGENES A PDF ============ -->
+<section class="workspace" id="ws-img2pdf" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--cnv) 12%,transparent);color:var(--cnv)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5-11 9"/></svg></span>
+        <div><h2>Imágenes a PDF</h2><p>Sube JPG o PNG, ordénalos y descárgalos como un solo PDF.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="image/jpeg,image/png" data-multiple="true" data-target="img2pdf">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra tus imágenes aquí o haz clic para elegirlas</b>
+      <span>JPG o PNG, puedes seleccionar varias</span>
+      <input type="file" accept="image/jpeg,image/png" multiple>
+    </div>
+
+    <div class="pgrid" id="img2pdf-grid"></div>
+
+    <div class="field" style="margin-top:14px;max-width:360px" id="img2pdf-fit-field">
+      <label>Tamaño de página</label>
+      <select id="img2pdf-fit">
+        <option value="fit">Ajustar a cada imagen</option>
+        <option value="a4">A4, imagen centrada</option>
+      </select>
+    </div>
+
+    <div class="namefield">
+      <label for="img2pdf-filename">Nombre del archivo</label>
+      <div class="namefield-in"><input type="text" id="img2pdf-filename" placeholder="imagenes"><span class="ext">.pdf</span></div>
+    </div>
+
+    <div class="actbar">
+      <button class="btn solid" id="img2pdf-run" disabled>Crear PDF</button>
+      <span class="proglabel" id="img2pdf-count"></span>
+    </div>
+    <div class="progwrap" id="img2pdf-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+    <div class="result" id="img2pdf-result" hidden></div>
+  </div>
+</section>
+
+<!-- ============ PDF A IMAGENES ============ -->
+<section class="workspace" id="ws-pdf2img" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--cnv) 12%,transparent);color:var(--cnv)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="12" height="15" rx="1.2"/><path d="M9 21h9a1.5 1.5 0 0 0 1.5-1.5V8"/><path d="M16 3v5h5"/></svg></span>
+        <div><h2>PDF a imágenes</h2><p>Exporta cada página como JPG o PNG en un ZIP.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="pdf2img">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un PDF aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept="application/pdf">
+    </div>
+
+    <div id="pdf2img-body" hidden>
+      <p class="proglabel" id="pdf2img-info" style="margin:16px 0 10px"></p>
+      <div class="row2" style="max-width:520px">
+        <div class="field">
+          <label>Formato</label>
+          <select id="pdf2img-format">
+            <option value="jpeg">JPG</option>
+            <option value="png">PNG</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Resolución</label>
+          <select id="pdf2img-scale">
+            <option value="1.5">Normal</option>
+            <option value="2.5" selected>Alta</option>
+            <option value="4">Muy alta</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="namefield">
+        <label for="pdf2img-filename">Nombre del archivo</label>
+        <div class="namefield-in"><input type="text" id="pdf2img-filename" placeholder="pdf"><span class="ext" id="pdf2img-ext">.jpg</span></div>
+      </div>
+
+      <div class="actbar">
+        <button class="btn solid" id="pdf2img-run">Exportar imágenes</button>
+      </div>
+      <div class="progwrap" id="pdf2img-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+      <div class="result" id="pdf2img-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARCA DE AGUA ============ -->
+<section class="workspace" id="ws-watermark" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--edt) 12%,transparent);color:var(--edt)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12l8 6M8 18l4-3" opacity=".55"/></svg></span>
+        <div><h2>Marca de agua</h2><p>Añade texto superpuesto a todas las páginas del PDF.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="watermark">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un PDF aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept="application/pdf">
+    </div>
+
+    <div id="watermark-body" hidden>
+      <p class="proglabel" id="watermark-info" style="margin:16px 0 10px"></p>
+      <div class="field">
+        <label>Texto</label>
+        <input type="text" id="watermark-text" placeholder="Ej: CONFIDENCIAL" value="CONFIDENCIAL">
+      </div>
+      <div class="row2" style="margin-top:12px">
+        <div class="field">
+          <label>Tamaño de fuente: <span id="watermark-size-val">48</span>px</label>
+          <input type="range" class="range" id="watermark-size" min="12" max="120" value="48">
+        </div>
+        <div class="field">
+          <label>Opacidad: <span id="watermark-op-val">30</span>%</label>
+          <input type="range" class="range" id="watermark-op" min="5" max="100" value="30">
+        </div>
+      </div>
+      <div class="row2" style="margin-top:12px">
+        <div class="field">
+          <label>Rotación</label>
+          <select id="watermark-rot">
+            <option value="0">0°</option>
+            <option value="45" selected>45°</option>
+            <option value="-45">-45°</option>
+            <option value="90">90°</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Color</label>
+          <input type="text" id="watermark-color" value="#9333ea" placeholder="#9333ea" style="font-family:var(--mono)">
+        </div>
+      </div>
+
+      <div class="namefield">
+        <label for="watermark-filename">Nombre del archivo</label>
+        <div class="namefield-in"><input type="text" id="watermark-filename" placeholder="con-marca-de-agua"><span class="ext">.pdf</span></div>
+      </div>
+
+      <div class="actbar">
+        <button class="btn solid" id="watermark-run">Aplicar marca de agua</button>
+      </div>
+      <div class="progwrap" id="watermark-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+      <div class="result" id="watermark-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMERAR ============ -->
+<section class="workspace" id="ws-pagenum" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--edt) 12%,transparent);color:var(--edt)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1.5"/></svg></span>
+        <div><h2>Numerar páginas</h2><p>Añade numeración de página en la posición que elijas.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="pagenum">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un PDF aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept="application/pdf">
+    </div>
+
+    <div id="pagenum-body" hidden>
+      <p class="proglabel" id="pagenum-info" style="margin:16px 0 10px"></p>
+      <div class="row2">
+        <div class="field">
+          <label>Posición</label>
+          <select id="pagenum-pos">
+            <option value="bc" selected>Inferior centro</option>
+            <option value="br">Inferior derecha</option>
+            <option value="bl">Inferior izquierda</option>
+            <option value="tc">Superior centro</option>
+            <option value="tr">Superior derecha</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Formato</label>
+          <select id="pagenum-fmt">
+            <option value="n">1, 2, 3&#8230;</option>
+            <option value="n-total" selected>Página 1 de N</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;max-width:220px">
+        <label>Empezar en</label>
+        <input type="number" id="pagenum-start" value="1" min="1">
+      </div>
+
+      <div class="namefield">
+        <label for="pagenum-filename">Nombre del archivo</label>
+        <div class="namefield-in"><input type="text" id="pagenum-filename" placeholder="numerado"><span class="ext">.pdf</span></div>
+      </div>
+
+      <div class="actbar">
+        <button class="btn solid" id="pagenum-run">Numerar páginas</button>
+      </div>
+      <div class="progwrap" id="pagenum-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+      <div class="result" id="pagenum-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROTAR ============ -->
+<section class="workspace" id="ws-rotate" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--org) 12%,transparent);color:var(--org)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
+        <div><h2>Rotar PDF</h2><p>Rota todas las páginas del documento a la vez.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="rotate">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un PDF aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept="application/pdf">
+    </div>
+
+    <div id="rotate-body" hidden>
+      <p class="proglabel" id="rotate-info" style="margin:16px 0 10px"></p>
+      <div class="seg" id="rotate-dir">
+        <button data-deg="90" aria-pressed="true">90° derecha</button>
+        <button data-deg="-90" aria-pressed="false">90° izquierda</button>
+        <button data-deg="180" aria-pressed="false">180°</button>
+      </div>
+
+      <div class="namefield">
+        <label for="rotate-filename">Nombre del archivo</label>
+        <div class="namefield-in"><input type="text" id="rotate-filename" placeholder="rotado"><span class="ext">.pdf</span></div>
+      </div>
+
+      <div class="actbar">
+        <button class="btn solid" id="rotate-run">Rotar PDF</button>
+      </div>
+      <div class="progwrap" id="rotate-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+      <div class="result" id="rotate-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIRMAR ============ -->
+<section class="workspace" id="ws-sign" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--edt) 12%,transparent);color:var(--edt)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v14H4z" opacity=".35"/><path d="M6 15c2-3 3 3 5 0s3 3 5 0 2-2 3-1"/></svg></span>
+        <div><h2>Firmar PDF</h2><p>Dibuja tu firma y colócala sobre el documento.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="sign">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un PDF aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept="application/pdf">
+    </div>
+
+    <div id="sign-body" hidden>
+      <p class="proglabel" id="sign-info" style="margin:16px 0 10px"></p>
+
+      <div class="field">
+        <label>Tu firma</label>
+        <canvas id="sign-pad" class="sigpad" width="600" height="180"></canvas>
+        <div style="margin-top:8px"><button class="btn sq ghost" id="sign-clear" type="button">Borrar firma</button></div>
+      </div>
+
+      <div class="row2" style="margin-top:12px">
+        <div class="field">
+          <label>Página</label>
+          <select id="sign-page"></select>
+        </div>
+        <div class="field">
+          <label>Posición</label>
+          <select id="sign-pos">
+            <option value="br" selected>Inferior derecha</option>
+            <option value="bc">Inferior centro</option>
+            <option value="bl">Inferior izquierda</option>
+            <option value="tr">Superior derecha</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;max-width:360px">
+        <label>Ancho de la firma: <span id="sign-size-val">160</span>px</label>
+        <input type="range" class="range" id="sign-size" min="60" max="320" value="160">
+      </div>
+
+      <div class="namefield">
+        <label for="sign-filename">Nombre del archivo</label>
+        <div class="namefield-in"><input type="text" id="sign-filename" placeholder="firmado"><span class="ext">.pdf</span></div>
+      </div>
+
+      <div class="actbar">
+        <button class="btn solid" id="sign-run">Aplicar firma</button>
+      </div>
+      <div class="progwrap" id="sign-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+      <div class="result" id="sign-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARAR ============ -->
+<section class="workspace" id="ws-compare" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--opt) 12%,transparent);color:var(--opt)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/><path d="M11 8h2M11 12h2M11 16h2" stroke-dasharray="1.5 1.8"/></svg></span>
+        <div><h2>Comparar PDF</h2><p>Resalta las diferencias visuales entre dos versiones de un documento, página a página.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="row2">
+      <div>
+        <p class="proglabel" style="margin-bottom:8px">Documento A (original)</p>
+        <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="compareA" id="compare-dropA">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <b>Arrastra o elige el PDF A</b>
+          <input type="file" accept="application/pdf">
+        </div>
+        <p class="proglabel" id="compare-infoA" style="margin-top:8px"></p>
+      </div>
+      <div>
+        <p class="proglabel" style="margin-bottom:8px">Documento B (nueva versión)</p>
+        <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="compareB" id="compare-dropB">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <b>Arrastra o elige el PDF B</b>
+          <input type="file" accept="application/pdf">
+        </div>
+        <p class="proglabel" id="compare-infoB" style="margin-top:8px"></p>
+      </div>
+    </div>
+
+    <p class="hint" style="margin-top:14px">Las zonas resaltadas en rosado indican diferencias visuales entre ambas versiones. Es una comparación de píxeles, no de texto.</p>
+
+    <div class="actbar">
+      <button class="btn solid" id="compare-run" disabled>Comparar</button>
+    </div>
+    <div class="progwrap" id="compare-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+    <div id="compare-out" class="pgrid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
+  </div>
+</section>
+
+<!-- ============ DESBLOQUEAR ============ -->
+<section class="workspace" id="ws-unlock" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--cnv) 12%,transparent);color:var(--cnv)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 7.6-1.8"/></svg></span>
+        <div><h2>Desbloquear PDF</h2><p>Quita la protección de un PDF si conoces la contraseña.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="application/pdf" data-multiple="false" data-target="unlock">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un PDF aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept="application/pdf">
+    </div>
+
+    <div id="unlock-body" hidden>
+      <p class="proglabel" id="unlock-info" style="margin:16px 0 10px"></p>
+
+      <div class="field" id="unlock-pw-field" hidden style="max-width:320px">
+        <label>Contraseña del PDF</label>
+        <input type="password" id="unlock-password" placeholder="Contraseña">
+        <p class="hint">Este PDF está protegido. Escribe la contraseña y pulsa Desbloquear.</p>
+      </div>
+
+      <p class="hint" style="margin-top:8px">El resultado se genera redibujando cada página como imagen: el texto deja de ser seleccionable.</p>
+
+      <div class="namefield">
+        <label for="unlock-filename">Nombre del archivo</label>
+        <div class="namefield-in"><input type="text" id="unlock-filename" placeholder="desbloqueado"><span class="ext">.pdf</span></div>
+      </div>
+
+      <div class="actbar">
+        <button class="btn solid" id="unlock-run" disabled>Desbloquear PDF</button>
+      </div>
+      <div class="progwrap" id="unlock-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
+      <div class="result" id="unlock-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p class="note"><strong>Privacidad:</strong> ningún archivo se sube a un servidor. Todo el procesamiento ocurre en tu navegador con JavaScript; al cerrar la pestaña, los archivos desaparecen de la memoria.</p>
+  <span class="code">pdf-suite / local-first</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
