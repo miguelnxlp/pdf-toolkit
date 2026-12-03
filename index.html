@@ -124,6 +124,13 @@
         <p>Quita la contrase&#241;a de un PDF si la conoces.</p>
       </button>
 
+      <button class="tcard" data-cat="cnv" data-tool="mail">
+        <span class="code">13</span>
+        <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+        <h3>Visor de correos</h3>
+        <p>Abre correos .msg y .eml: remitente, cuerpo y adjuntos.</p>
+      </button>
+
     </div>
   </div>
 </section>
@@ -683,6 +690,33 @@
       </div>
       <div class="progwrap" id="unlock-prog" hidden><div class="bar"><div class="fill"></div></div><div class="proglabel">Procesando&#8230;</div></div>
       <div class="result" id="unlock-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISOR DE CORREOS ============ -->
+<section class="workspace" id="ws-mail" hidden>
+  <div class="wrap">
+    <div class="wshead">
+      <div class="wstitle">
+        <span class="ticon" style="background:color-mix(in srgb,var(--cnv) 12%,transparent);color:var(--cnv)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+        <div><h2>Visor de correos</h2><p>Abre correos .msg (Outlook) y .eml sin subirlos a ningún servidor.</p></div>
+      </div>
+      <button class="btn ghost back">&#8592; Volver a herramientas</button>
+    </div>
+
+    <div class="drop" data-accept="" data-multiple="false" data-target="mail">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <b>Arrastra un correo .msg o .eml aquí o haz clic para elegirlo</b>
+      <span>Un archivo a la vez</span>
+      <input type="file" accept=".msg,.eml,message/rfc822,application/vnd.ms-outlook">
+    </div>
+
+    <div id="mail-body" hidden>
+      <div class="mailhead" id="mail-head"></div>
+      <iframe id="mail-frame" class="mailframe" sandbox title="Cuerpo del correo"></iframe>
+      <p class="hint" style="margin-top:8px">Las imágenes remotas se bloquean por privacidad; solo se muestran las incrustadas en el correo.</p>
+      <div id="mail-atts"></div>
     </div>
   </div>
 </section>

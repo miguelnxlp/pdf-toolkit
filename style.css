@@ -242,3 +242,11 @@ footer{margin-top:20px;border-top:1px solid var(--line);padding:26px 0 50px;disp
 
 :focus-visible{outline:2px solid var(--org);outline-offset:2px;border-radius:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* visor de correos */
+.mailhead{margin:16px 0 10px;padding:14px 16px;border:1px solid var(--line,#ddd);border-radius:10px}
+.mailhead h3{margin:0 0 8px;font-size:1.05rem}
+.mailhead dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.9rem}
+.mailhead dt{opacity:.6}
+.mailhead dd{margin:0;overflow-wrap:anywhere}
+.mailframe{width:100%;min-height:55vh;border:1px solid var(--line,#ddd);border-radius:10px;background:#fff}

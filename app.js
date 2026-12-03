@@ -186,7 +186,7 @@ $$('.tcard').forEach(card => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });
-const SINGLE_FILE_TOOLS = ['split', 'compress', 'pdf2img', 'watermark', 'pagenum', 'rotate', 'sign', 'unlock'];
+const SINGLE_FILE_TOOLS = ['split', 'compress', 'pdf2img', 'watermark', 'pagenum', 'rotate', 'sign', 'unlock', 'mail'];
 $$('.workspace .back').forEach(btn => {
   btn.addEventListener('click', () => {
     const ws = btn.closest('.workspace');
@@ -1256,5 +1256,125 @@ $$('.workspace .back').forEach(btn => {
       hideProgress('unlock');
       runBtn.disabled = false;
     }
+  });
+})();
+
+
+/* ============================================================
+   13. VISOR DE CORREOS (.msg / .eml)
+   ============================================================ */
+(function initMail() {
+  const drop = $('#ws-mail .drop');
+  const body = $('#mail-body');
+  const head = $('#mail-head');
+  const frame = $('#mail-frame');
+  const attsBox = $('#mail-atts');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const addr = (n, e) => (n && e && n !== e) ? `${n} &lt;${esc(e)}&gt;` : esc(n || e || '');
+  const mimeOf = name => ({ pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', txt: 'text/plain' }[(name.split('.').pop() || '').toLowerCase()] || 'application/octet-stream');
+  const urls = [];
+  let libs;
+
+  async function loadLibs() {
+    if (!libs) {
+      const [m, p] = await Promise.all([
+        import('https://esm.sh/@kenjiuno/msgreader@1.28.0'),
+        import('https://esm.sh/postal-mime@4.2.1')
+      ]);
+      const pick = x => (x.default && x.default.default) || x.default || x;
+      libs = { MsgReader: pick(m), PostalMime: pick(p) };
+    }
+    return libs;
+  }
+
+  function bytesToDataUrl(bytes, mime) {
+    let bin = '';
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return `data:${mime};base64,${btoa(bin)}`;
+  }
+
+  async function parseMsg(buf) {
+    const { MsgReader } = await loadLibs();
+    const r = new MsgReader(buf);
+    const d = r.getFileData();
+    if (d.error) throw new Error(d.error);
+    const rec = t => (d.recipients || []).filter(x => (x.recipType || 'to') === t).map(x => addr(x.name, x.email)).join(', ');
+    let html = d.bodyHtml || '';
+    if (!html && d.html) html = new TextDecoder('utf-8').decode(d.html);
+    const atts = [];
+    (d.attachments || []).forEach((a, i) => {
+      if (a.attachmentHidden && !a.pidContentId) return;
+      try {
+        const f = r.getAttachment(a);
+        atts.push({ name: f.fileName || a.fileName || 'adjunto-' + (i + 1), bytes: f.content, mime: a.attachMimeTag || mimeOf(f.fileName || ''), cid: a.pidContentId });
+      } catch (e) { /* adjunto ilegible: se omite */ }
+    });
+    return {
+      subject: d.subject, from: addr(d.senderName, d.senderEmail), to: rec('to'), cc: rec('cc'),
+      date: d.messageDeliveryTime || d.clientSubmitTime || '', html, text: d.body || '', atts
+    };
+  }
+
+  async function parseEml(buf) {
+    const { PostalMime } = await loadLibs();
+    const m = await PostalMime.parse(buf);
+    const list = l => (l || []).map(x => addr(x.name, x.address)).join(', ');
+    return {
+      subject: m.subject, from: m.from ? addr(m.from.name, m.from.address) : '', to: list(m.to), cc: list(m.cc),
+      date: m.date || '', html: m.html || '', text: m.text || '',
+      atts: (m.attachments || []).map(a => ({ name: a.filename || 'adjunto', bytes: a.content, mime: a.mimeType || 'application/octet-stream', cid: (a.contentId || '').replace(/[<>]/g, '') }))
+    };
+  }
+
+  function show(m) {
+    urls.splice(0).forEach(u => URL.revokeObjectURL(u));
+    let html = m.html;
+    if (html) {
+      m.atts.forEach(a => {
+        if (a.cid && a.mime.startsWith('image/')) html = html.split('cid:' + a.cid.replace(/[<>]/g, '')).join(bytesToDataUrl(a.bytes, a.mime));
+      });
+    } else {
+      html = `<pre style="white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif">${esc(m.text)}</pre>`;
+    }
+    const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><base target="_blank">`;
+    frame.srcdoc = `<!doctype html><meta charset="utf-8">${csp}<body style="margin:12px;font-family:system-ui,sans-serif;background:#fff;color:#111">${html}`;
+    let when = m.date;
+    try { when = new Date(m.date).toLocaleString('es-CO'); if (when === 'Invalid Date') when = String(m.date); } catch (e) {}
+    head.innerHTML = `<h3>${esc(m.subject || '(sin asunto)')}</h3>
+      <dl><dt>De</dt><dd>${m.from || '—'}</dd><dt>Para</dt><dd>${m.to || '—'}</dd>${m.cc ? `<dt>Cc</dt><dd>${m.cc}</dd>` : ''}${when ? `<dt>Fecha</dt><dd>${esc(when)}</dd>` : ''}</dl>`;
+    const visible = m.atts.filter(a => !(a.cid && html.includes('data:' + a.mime)));
+    attsBox.innerHTML = visible.length ? `<p class="proglabel" style="margin:16px 0 8px">Adjuntos (${visible.length})</p>` : '';
+    visible.forEach(a => {
+      const url = URL.createObjectURL(new Blob([a.bytes], { type: a.mime }));
+      urls.push(url);
+      const row = document.createElement('div');
+      row.className = 'frow';
+      row.innerHTML = `<span class="fnm">${esc(a.name)}</span><span class="fsz">${formatBytes(a.bytes.byteLength || a.bytes.length || 0)}</span>
+        <a class="btn ghost" target="_blank" rel="noopener">Abrir</a><a class="btn solid" download="${esc(a.name)}">Descargar</a>`;
+      const [open, dl] = row.querySelectorAll('a');
+      open.href = url; dl.href = url;
+      attsBox.appendChild(row);
+    });
+    drop.hidden = true;
+    body.hidden = false;
+  }
+
+  setupDropzone(drop, async files => {
+    const f = files.find(x => /\.(msg|eml)$/i.test(x.name));
+    if (!f) return toast('Elige un archivo .msg o .eml.', true);
+    try {
+      toast('Abriendo correo…');
+      const buf = await f.arrayBuffer();
+      show(/\.msg$/i.test(f.name) ? await parseMsg(buf) : await parseEml(buf));
+    } catch (e) {
+      console.error(e);
+      toast('No se pudo leer el correo: ' + (e.message || e), true);
+    }
+  });
+
+  $('#ws-mail .back').addEventListener('click', () => {
+    body.hidden = true; drop.hidden = false; frame.srcdoc = ''; attsBox.innerHTML = '';
+    urls.splice(0).forEach(u => URL.revokeObjectURL(u));
   });
 })();
